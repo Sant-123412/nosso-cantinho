@@ -1,0 +1,24 @@
+import { initNavigation } from "./modules/navigation.js";
+import { initRelationshipCounter } from "./modules/relationship-counter.js";
+import { initLetter } from "./modules/letter.js";
+import { initMediaPickers } from "./modules/media.js";
+import { initSharedLists } from "./modules/lists.js";
+import { initLocalSpace } from "./modules/local-space.js";
+import { initMusicPlayer } from "./modules/music-player.js";
+import { initWelcome } from "./modules/welcome.js";
+import { initHerMusicTaste } from "./modules/her-music-taste.js";
+import { initHerLittleWorld } from "./modules/her-little-world.js";
+import { initPersonalWorld } from "./modules/personal-world.js";
+import { initAmbientSky } from "./modules/ambient-sky.js";
+
+initAmbientSky();
+initNavigation();
+initRelationshipCounter();
+initLetter();
+initSharedLists();
+initLocalSpace();
+initMediaPickers();
+initHerMusicTaste();
+initHerLittleWorld();
+initPersonalWorld();
+initWelcome(initMusicPlayer());

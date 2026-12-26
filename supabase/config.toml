@@ -1,0 +1,4 @@
+project_id = "nosso-cantinho"
+
+[functions.authorize-couple]
+verify_jwt = true
