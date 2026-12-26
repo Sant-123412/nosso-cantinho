@@ -1,0 +1,30 @@
+# Configuração local; nunca versionar credenciais ou valores do ambiente.
+js/config.js
+.env
+.env.*
+!.env.example
+
+# Dependências e saídas de ferramentas.
+node_modules/
+dist/
+build/
+.vercel/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Arquivos locais do sistema e editores.
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+backup-before-prep-*/
+
+# Código antigo de autenticação/Supabase não utilizado pelo site atual.
+supabase/
+js/modules/auth.js
+js/modules/supabase-client.js
+js/modules/workspace/
+js/config.example.js

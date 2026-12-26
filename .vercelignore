@@ -1,0 +1,12 @@
+# Os rascunhos antigos não participam do site atual.
+backup-before-prep-*/
+supabase/
+js/config.js
+js/config.example.js
+js/modules/auth.js
+js/modules/supabase-client.js
+js/modules/workspace/
+
+# Documentação de desenvolvimento não precisa estar no site publicado.
+README.md
+assets/audio/README.md
