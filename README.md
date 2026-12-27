@@ -1,6 +1,6 @@
 # Nosso Cantinho ❤️
 
-**Versão 1.2.0**
+**Versão 1.2.1**
 
 Site mobile-first em HTML, CSS e JavaScript nativos. Não usa framework, dependências npm nem etapa de build.
 
@@ -16,7 +16,7 @@ Em macOS/Linux, use `python3 -m http.server 8000`. Depois abra `http://localhost
 
 ## Compatibilidade mobile
 
-A navegação inferior pode ser percorrida horizontalmente em celulares, preservando acesso a todas as seções. A Welcome considera a área segura do aparelho e permite rolagem em telas baixas, inclusive em paisagem. Os controles mantêm áreas de toque ampliadas e os campos usam tamanho de texto compatível com zoom automático do iOS.
+A navegação inferior pode ser percorrida horizontalmente em celulares, preservando acesso a todas as seções. A Welcome considera a área segura do aparelho e permite rolagem em telas baixas, inclusive em paisagem. Os controles mantêm áreas de toque ampliadas e os campos usam tamanho de texto compatível com zoom automático do iOS. A versão 1.2.1 ajusta o seletor de fotos das lembranças para não criar largura excedente e melhora a quebra de texto e a legibilidade dos cards apenas em telas estreitas.
 
 ## Produção
 

@@ -1488,3 +1488,67 @@ body.ambient-sky-ready .ambient-sky-moon { transition: top 72s ease, left 72s ea
     overflow-wrap: anywhere;
   }
 }
+/* 1.2.1 — correções de largura e leitura somente para celular. */
+@media (max-width: 699px) {
+  main,
+  main > section,
+  main > section > *,
+  .dashboard-cards > *,
+  .timeline > *,
+  .gallery-grid > *,
+  .taste-collection > *,
+  .taste-band-list > *,
+  .taste-song-list > *,
+  .little-card-grid > *,
+  .personal-items > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main p,
+  main a,
+  main button,
+  main small,
+  main strong,
+  main label {
+    overflow-wrap: anywhere;
+  }
+
+  /* O campo é acionado pelo rótulo; mantenha-o realmente fora do fluxo. */
+  .memory-upload { max-width: 100%; }
+  .memory-upload input {
+    position: absolute;
+    width: 1px;
+    min-width: 1px;
+    max-width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .dashboard-shortcuts a { max-width: 100%; }
+  .little-card-body p { font-size: .75rem; }
+  .little-card-body .little-card-works { font-size: .7rem; }
+  .little-card-meta { font-size: .59rem; }
+  .little-card-link { font-size: .68rem; }
+  .taste-kicker { font-size: .62rem; }
+  .taste-band-link small { font-size: .66rem; }
+  .taste-song-copy small { font-size: .68rem; }
+  .taste-song-listen { font-size: .64rem; }
+  .taste-add-form label, .little-add-form label { font-size: .72rem; }
+  .personal-item-name { font-size: .72rem; }
+}
+
+@media (max-width: 359px) {
+  body { min-width: 0; }
+  .hero h1 { font-size: clamp(3.25rem, 20vw, 4.45rem); }
+  .site-header { width: calc(100% - 24px); }
+  .content-section, .letter-section, .playlist-section { padding-inline: 14px; }
+  .music-player { width: calc(100% - 16px); }
+}
