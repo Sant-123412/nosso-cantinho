@@ -2,7 +2,7 @@ const DEFAULT_TRACK = {
   id: "default-those-eyes",
   title: "Those Eyes",
   artist: "New West",
-  src: "assets/audio/New West - Those Eyes (Tradução_ Legendado).mp3",
+  src: new URL("../../assets/audio/New West - Those Eyes (Tradução_ Legendado).mp3", import.meta.url).href,
   isDefault: true,
 };
 const DATABASE = "nosso-cantinho-music";
@@ -66,7 +66,7 @@ export function initMusicPlayer() {
   const uploadForm = document.querySelector("#music-upload-form");
   const libraryList = document.querySelector("#music-library-list");
   const libraryStatus = document.querySelector("#music-library-status");
-  if (!audio || !player || !playButton || !nextButton || !muteButton || !volumeInput || !status) return { play: async () => false, startFromWelcome: async () => false };
+  if (!audio || !player || !playButton || !muteButton || !volumeInput || !status) return { play: async () => false, startFromWelcome: async () => false };
 
   const settings = readSettings();
   const uploadedTracks = [];
@@ -93,7 +93,7 @@ export function initMusicPlayer() {
     muteButton.setAttribute("aria-pressed", String(settings.muted));
     muteButton.setAttribute("aria-label", settings.muted ? "Ativar som" : "Silenciar música");
     muteButton.textContent = settings.muted ? "♪̸" : "♫";
-    nextButton.disabled = tracks().length < 2;
+    if (nextButton) nextButton.disabled = tracks().length < 2;
     player.classList.toggle("is-playing", isPlaying && !settings.muted);
   }
 
@@ -230,7 +230,7 @@ export function initMusicPlayer() {
   }
 
   playButton.addEventListener("click", () => (isPlaying ? pause() : play()));
-  nextButton.addEventListener("click", nextTrack);
+  nextButton?.addEventListener("click", nextTrack);
   muteButton.addEventListener("click", () => {
     settings.muted = !settings.muted;
     audio.volume = settings.muted ? 0 : settings.volume;
@@ -293,6 +293,6 @@ export function initMusicPlayer() {
   return {
     play,
     pause,
-    startFromWelcome: () => settings.shouldPlay ? play() : Promise.resolve(false),
+    startFromWelcome: () => play(),
   };
 }

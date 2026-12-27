@@ -1,5 +1,7 @@
 # Nosso Cantinho ❤️
 
+**Versão 1.2.0**
+
 Site mobile-first em HTML, CSS e JavaScript nativos. Não usa framework, dependências npm nem etapa de build.
 
 ## Abrir localmente
@@ -12,13 +14,17 @@ py -m http.server 8000
 
 Em macOS/Linux, use `python3 -m http.server 8000`. Depois abra `http://localhost:8000`. O `index.html` apresenta a Welcome; o primeiro clique inicia o player global. Use um servidor HTTP em vez de abrir o arquivo diretamente como `file://`, pois o navegador pode bloquear módulos ES e áudio nesse modo.
 
+## Compatibilidade mobile
+
+A navegação inferior pode ser percorrida horizontalmente em celulares, preservando acesso a todas as seções. A Welcome considera a área segura do aparelho e permite rolagem em telas baixas, inclusive em paisagem. Os controles mantêm áreas de toque ampliadas e os campos usam tamanho de texto compatível com zoom automático do iOS.
+
 ## Produção
 
 Não existe etapa de build nem comando `npm install`: o projeto usa HTML, CSS e JavaScript nativos. A versão de produção é o próprio conteúdo estático da raiz (`index.html`, `css/`, `js/` e `assets/`). Não há comando de build para executar.
 
 ### GitHub Pages
 
-Depois de criar e enviar um repositório, escolha a publicação da branch principal pela pasta `/ (root)` nas configurações de Pages. O site não precisa de workflow de build porque já é estático. Mantenha os caminhos relativos atuais. O backup local é ignorado pelo Git e não deve ser enviado.
+Depois de criar e enviar um repositório, escolha a publicação da branch principal pela pasta `/ (root)` nas configurações de Pages. O site não precisa de workflow de build porque já é estático. Mantenha os caminhos relativos atuais. O arquivo `.nojekyll` evita que o GitHub Pages filtre arquivos estáticos. O backup local é ignorado pelo Git e não deve ser enviado.
 
 ## Publicação na Vercel
 
@@ -45,10 +51,10 @@ Não foi adicionado `vercel.json`, porque a configuração padrão da Vercel par
 
 O site não exige conta, login, e-mail ou senha. Cartas, listas, lembranças, álbuns, mensagens, capa, compromissos e bibliotecas ficam no `localStorage`/IndexedDB do navegador e aparelho em que foram adicionados; não sincronizam entre Ingrid e Murilo nem entre dispositivos. Fotos e vídeos da galeria e da linha do tempo são prévias temporárias.
 
-**A publicação deixa público todo conteúdo já incluído no HTML e nos módulos JavaScript**, incluindo a carta, nomes, datas e listas iniciais. Uma URL da Vercel sem autenticação é acessível a quem obtiver o link e não protege esses dados. Não publique a versão atual se quiser manter esse conteúdo privado. Tornar o repositório GitHub privado protege o código no GitHub, mas não torna privado o site publicado nem os dados embutidos nele.
+**A publicação deixa público o conteúdo incluído no HTML e nos módulos JavaScript**, como nomes, datas, lembranças iniciais e preferências. A carta escrita e os arquivos de fotos enviados pelo navegador não estão neste repositório: ficam no armazenamento local daquele navegador. Eles não são transferidos automaticamente para outro computador, navegador ou domínio do GitHub Pages. A carta original precisa ser exportada do navegador onde foi escrita e importada ou colada no site publicado antes de considerar a migração concluída. Uma URL pública deixa os dados incluídos nos arquivos acessíveis a qualquer pessoa com o link; um repositório privado não torna privado o site publicado.
 
 O `.gitignore` exclui `js/config.js`, arquivos `.env*`, os rascunhos antigos de autenticação/Supabase, dependências, saídas de build e arquivos locais do sistema. O `config.js` atual contém valores vazios, não credenciais. Não foi encontrado segredo ou token real nos arquivos examinados.
 
-## Próximos passos
+## Preparar a publicação no GitHub Pages
 
-Instale Git e inicialize/versione o projeto localmente; confira o status antes do primeiro commit; crie um repositório GitHub (privado se quiser proteger o código); envie o commit; importe esse repositório na Vercel com as configurações acima. Antes de publicar, decida se está confortável em tornar a carta e as informações iniciais visíveis pela URL pública.
+Inclua no repositório os arquivos atualizados da raiz, `index.html`, `css/`, `js/`, `assets/`, `.nojekyll` e `VERSION`. Nas configurações do GitHub Pages, selecione a branch publicada e a pasta `/ (root)`. Não há build a executar. Confira no site publicado o carregamento do player e das imagens remotas. A carta e fotos guardadas no armazenamento local do navegador precisam de migração manual antes de trocar de aparelho ou domínio.

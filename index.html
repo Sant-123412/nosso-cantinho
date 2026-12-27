@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090d18" />
+    <meta name="application-version" content="1.2.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%225%22 y=%22.86em%22 font-size=%2290%22 fill=%22%2390adf5%22%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
     <meta name="description" content="Um cantinho feito com carinho para guardar a nossa história." />
     <title>Nosso Cantinho ❤️</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,6 +62,9 @@
       <a href="#galeria" aria-label="Nossa galeria"><span aria-hidden="true">▧</span><small>galeria</small></a>
       <a href="#musica" aria-label="Nossa música"><span aria-hidden="true">♫</span><small>música</small></a>
       <a href="#playlist" aria-label="Nossa playlist"><span aria-hidden="true">♫</span><small>som</small></a>
+      <a href="#her-music-taste" aria-label="Preferências musicais da Ingrid"><span aria-hidden="true">♡</span><small>Ingrid</small></a>
+      <a href="#her-little-world" aria-label="Filmes, pessoas e livros favoritos da Ingrid"><span aria-hidden="true">✧</span><small>mundo dela</small></a>
+      <a href="#um-pouquinho-de-mim" aria-label="Um pouquinho de mim"><span aria-hidden="true">✦</span><small>meu mundo</small></a>
       <a href="#planos" aria-label="Nossos planos"><span aria-hidden="true">✧</span><small>planos</small></a>
       <a href="#calendario" aria-label="Calendário do casal"><span aria-hidden="true">▦</span><small>agenda</small></a>
       <a href="#primeira-dama" aria-label="Primeira-dama"><span aria-hidden="true">♥</span><small>amor</small></a>
@@ -143,6 +148,22 @@
       <section class="section letter-section" id="carta" aria-labelledby="carta-title">
         <div class="section-heading"><p class="eyebrow"><span class="eyebrow-line"></span> palavras que vêm do coração</p><h2 id="carta-title">Nossa <em>carta</em></h2></div>
         <form class="remote-entry-form letter-compose" id="letter-form"><h3>Escrever uma carta</h3><label for="letter-title">Título</label><input id="letter-title" name="title" maxlength="160" placeholder="Uma carta para você" required /><label for="letter-draft">As palavras de vocês</label><textarea id="letter-draft" name="body" rows="7" maxlength="20000" placeholder="Escreva com suas próprias palavras…" required></textarea><label class="future-letter"><input type="checkbox" id="letter-scheduled" /> guardar para abrir em uma data futura</label><input type="datetime-local" id="letter-open-at" name="open_at" aria-label="Data para abrir a carta" disabled /><button class="pill-button" type="submit">guardar carta <span aria-hidden="true">♥</span></button><p class="form-hint" id="letter-status" role="status"></p></form>
+        <article class="love-letter shared-letter personal-letter">
+          <span class="letter-mark" aria-hidden="true">“</span>
+          <h3>Uma cartinha para minha pequena ❤️</h3>
+          <div class="letter-body">
+            <p>Oii, amor!</p>
+            <p>Bom, estamos há um tempo juntos e queria falar que você foi e é a melhor coisa que aconteceu na minha vida. Sinto que, com você, eu posso ser eu mesmo e amo passar cada segundo do meu dia com você.</p>
+            <p>Queria que tivesse como explicar o quanto eu te amo e que vou cuidar de você sempre que precisar.</p>
+            <p>Quando eu comecei a conversar com você e você me deu aquele fecho kkkkkkk, uma das coisas em que mais pensei foi que eu ia fazer de tudo para te conquistar e fazer você ser apaixonada por mim o mesmo tanto que eu sou apaixonado por você.</p>
+            <p>Eu admiro muito você, Ingrid, como você consegue ser forte e independente. Acho engraçadas as coisas que você faz quando estamos no nosso momento, juntos, ali deitados na cama, conversando.</p>
+            <p>E é isso! Tive a ideia de fazer esse site para ser o nosso cantinho, o nosso momento de relembrar tudo que vivemos e vamos viver juntos.</p>
+            <p>Esse foi um Natal que a gente não passou um do lado do outro, porém vamos ter muitos Natais e Anos-Novos juntos e vamos viver juntos para sempre.</p>
+            <p>Você é tudo que eu sempre quis, e eu amo estar conhecendo você melhor a cada dia. Sei que provavelmente você vai ficar sem jeito com tudo isso, como ficou com o pedido de namoro, só que eu quero te falar que me apaixonei por você ali, quando ainda era do FLV no Marche.</p>
+            <p>E hoje sei que vamos construir um futuro lindo juntos. Vamos ter tudo aquilo que já conversamos, e vou fazer de tudo para nossos sonhos e objetivos se realizarem.</p>
+            <p>Te amo, pequena. Você é tudo pra mim. 🫶🏻</p>
+          </div>
+        </article>
         <div class="letter-collection" id="letter-list" aria-live="polite"></div>
       </section>
 
@@ -160,13 +181,76 @@
         <p class="form-hint" id="playlist-status" role="status"></p>
       </section>
 
+      <section class="section her-music-section" id="her-music-taste" aria-labelledby="her-music-title">
+        <div class="section-heading"><p class="eyebrow"><span class="eyebrow-line"></span> um pedacinho do universo da Ingrid</p><h2 id="her-music-title">Her Music <em>Taste</em></h2><p>Bandas e músicas que moram na trilha sonora dela.</p></div>
+        <div class="taste-collection">
+          <section class="taste-group" aria-labelledby="favorite-bands-title">
+            <div class="taste-group-heading"><div><span class="taste-kicker">artistas que ela ama</span><h3 id="favorite-bands-title">Bandas <em>favoritas</em></h3></div><span class="taste-flourish" aria-hidden="true">✦</span></div>
+            <ul class="taste-band-list" id="taste-band-list" aria-live="polite"></ul>
+            <details class="taste-add-details"><summary>adicionar uma banda <span aria-hidden="true">＋</span></summary><form class="taste-add-form" id="taste-band-form"><label for="taste-band-name">Nome da banda</label><input id="taste-band-name" name="name" maxlength="100" placeholder="Nome da banda" required /><label for="taste-band-link">Link oficial no Spotify ou YouTube</label><input id="taste-band-link" name="link" type="url" placeholder="https://open.spotify.com/artist/..." required /><button class="pill-button" type="submit">guardar banda <span aria-hidden="true">＋</span></button></form><p class="form-hint" id="taste-band-status" role="status"></p></details>
+          </section>
+          <section class="taste-group" aria-labelledby="favorite-songs-title">
+            <div class="taste-group-heading"><div><span class="taste-kicker">canções que ela guarda no coração</span><h3 id="favorite-songs-title">Músicas <em>favoritas</em></h3></div><span class="taste-flourish" aria-hidden="true">♡</span></div>
+            <ul class="taste-song-list" id="taste-song-list" aria-live="polite"></ul>
+            <details class="taste-add-details"><summary>adicionar uma música <span aria-hidden="true">＋</span></summary><form class="taste-add-form" id="taste-song-form"><label for="taste-song-name">Nome da música</label><input id="taste-song-name" name="title" maxlength="120" placeholder="Nome da música" required /><label for="taste-song-artist">Artista</label><input id="taste-song-artist" name="artist" maxlength="120" placeholder="Nome do artista" required /><label for="taste-song-link">Link para ouvir no Spotify ou YouTube</label><input id="taste-song-link" name="link" type="url" placeholder="https://open.spotify.com/track/..." required /><label for="taste-song-cover">Link da capa do álbum (opcional)</label><input id="taste-song-cover" name="cover" type="url" placeholder="https://..." /><button class="pill-button" type="submit">guardar música <span aria-hidden="true">＋</span></button></form><p class="form-hint" id="taste-song-status" role="status"></p></details>
+          </section>
+        </div>
+        <p class="taste-opening-note"><span aria-hidden="true">☾</span><span><strong>A música de abertura</strong><br />Those Eyes — New West continua separada no player global do nosso cantinho.</span><a href="#musica">ver nossa música <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="section her-little-section" id="her-little-world" aria-labelledby="her-little-title">
+        <div class="section-heading"><p class="eyebrow"><span class="eyebrow-line"></span> um universo feito das coisas que ela ama</p><h2 id="her-little-title">Her Little <em>World</em></h2><p>Filmes, pessoas e histórias que fazem parte do mundo da Ingrid.</p></div>
+        <section class="little-world-group" aria-labelledby="favorite-movies-title">
+          <div class="little-world-heading"><div><span class="taste-kicker">noites de filme e histórias favoritas</span><h3 id="favorite-movies-title">Her Favorite <em>Movies</em></h3></div><span class="taste-flourish" aria-hidden="true">✦</span></div>
+          <div class="little-card-grid movie-grid" id="little-movies" aria-live="polite"></div>
+          <details class="taste-add-details"><summary>adicionar um filme <span aria-hidden="true">＋</span></summary><form class="little-add-form" id="little-movie-form"><label>Nome<input name="title" maxlength="140" required /></label><label>Ano<input name="year" type="number" min="1888" max="2100" /></label><label>Pequena descrição<textarea name="description" maxlength="600" rows="2" required></textarea></label><label>Link para conhecer ou assistir (opcional)<input name="link" type="url" placeholder="https://..." /></label><label>Link do pôster (opcional)<input name="image" type="url" placeholder="https://..." /></label><button class="pill-button" type="submit">guardar filme <span aria-hidden="true">＋</span></button></form><p class="form-hint" id="little-movie-status" role="status"></p></details>
+        </section>
+        <section class="little-world-group" aria-labelledby="favorite-actors-title">
+          <div class="little-world-heading"><div><span class="taste-kicker">rostos e trabalhos que ela acompanha</span><h3 id="favorite-actors-title">Her Favorite Actors <em>&amp; Actresses</em></h3></div><span class="taste-flourish" aria-hidden="true">♡</span></div>
+          <div class="little-card-grid actor-grid" id="little-actors" aria-live="polite"></div>
+          <details class="taste-add-details"><summary>adicionar uma pessoa <span aria-hidden="true">＋</span></summary><form class="little-add-form" id="little-actor-form"><label>Nome<input name="name" maxlength="140" required /></label><label>Pequena biografia<textarea name="bio" maxlength="600" rows="2" required></textarea></label><label>Trabalhos conhecidos<input name="works" maxlength="240" placeholder="Título, título, título" required /></label><label>Link da fotografia<input name="image" type="url" placeholder="https://..." /></label><button class="pill-button" type="submit">guardar pessoa <span aria-hidden="true">＋</span></button></form><p class="form-hint" id="little-actor-status" role="status"></p></details>
+        </section>
+        <section class="little-world-group" aria-labelledby="favorite-books-title">
+          <div class="little-world-heading"><div><span class="taste-kicker">páginas que abrem outros mundos</span><h3 id="favorite-books-title">Her Favorite <em>Books</em></h3></div><span class="taste-flourish" aria-hidden="true">✧</span></div>
+          <div class="little-card-grid book-grid" id="little-books" aria-live="polite"></div>
+          <details class="taste-add-details"><summary>adicionar um livro <span aria-hidden="true">＋</span></summary><form class="little-add-form" id="little-book-form"><label>Título<input name="title" maxlength="140" required /></label><label>Autor<input name="author" maxlength="140" required /></label><label>Pequena sinopse<textarea name="description" maxlength="600" rows="2" required></textarea></label><label>Link para conhecer o livro (opcional)<input name="link" type="url" placeholder="https://..." /></label><label>Link da capa (opcional)<input name="image" type="url" placeholder="https://..." /></label><button class="pill-button" type="submit">guardar livro <span aria-hidden="true">＋</span></button></form><p class="form-hint" id="little-book-status" role="status"></p></details>
+        </section>
+        <p class="little-world-note"><span aria-hidden="true">☾</span> Um cantinho para guardar mais coisas que fazem a Ingrid sorrir.</p>
+      </section>
+
+      <section class="section personal-world-section" id="um-pouquinho-de-mim" aria-labelledby="personal-world-title">
+        <div class="personal-world-intro">
+          <span class="personal-world-moon" aria-hidden="true">☾</span>
+          <p class="eyebrow"><span class="eyebrow-line"></span> um pedacinho do meu universo</p>
+          <h2 id="personal-world-title">Um pouquinho <em>de mim</em></h2>
+          <p class="personal-world-subtitle">Você já conhece meu coração, mas aqui tem um pouquinho de tudo que faz parte de quem eu sou.</p>
+          <span class="personal-world-star personal-world-star-one" aria-hidden="true">✦</span>
+          <span class="personal-world-star personal-world-star-two" aria-hidden="true">✧</span>
+        </div>
+        <div class="personal-world-grid" id="personal-world-grid" aria-label="Coisas que fazem parte do meu mundo"></div>
+        <p class="personal-world-footnote"><span aria-hidden="true">♡</span> Um cantinho do meu mundo, guardado para você.</p>
+      </section>
+
       <section class="section music-section" id="musica" aria-labelledby="music-title">
-        <div class="section-heading"><p class="eyebrow"><span class="eyebrow-line"></span> nossa trilha tranquila</p><h2 id="music-title">Uma música <em>para nós</em></h2><p>Um indie folk instrumental original, suave como ficar pertinho.</p></div>
+        <div class="section-heading"><p class="eyebrow"><span class="eyebrow-line"></span> nossa trilha tranquila</p><h2 id="music-title">Uma música <em>para nós</em></h2><p>A música que acompanha o nosso cantinho.</p></div>
         <article class="music-player" id="music-player">
+          <audio id="background-audio" preload="metadata" hidden></audio>
           <div class="music-cover" aria-hidden="true"><span class="cover-orbit"></span><span class="cover-moon"></span><span class="cover-star cover-star-one">✦</span><span class="cover-star cover-star-two">✧</span><span class="cover-flower">✿</span></div>
-          <div class="music-details"><span class="music-kind">original · indie folk instrumental</span><h3>The Little Things Between Us</h3><p>Nosso Cantinho</p><div class="music-visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="music-controls"><button class="music-play" id="music-play-button" type="button" aria-label="Tocar música" aria-pressed="false"><span aria-hidden="true">▶</span></button><span class="music-status" id="music-status" role="status">pronta para tocar</span><button class="music-mute" id="music-mute-button" type="button" aria-label="Silenciar música" aria-pressed="false">♫</button><label class="sr-only" for="music-volume">Volume da música</label><input id="music-volume" class="music-volume" type="range" min="0" max="1" step="0.01" value="0.42" /></div></div>
+          <div class="music-details"><span class="music-kind">música de abertura</span><h3 id="music-track-title">Those Eyes</h3><p id="music-track-artist">New West</p><div class="music-visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="music-controls"><button class="music-play" id="music-play-button" type="button" aria-label="Tocar música" aria-pressed="false"><span aria-hidden="true">▶</span></button><span class="music-status" id="music-status" role="status">pronta para tocar</span><button class="music-next" id="music-next-button" type="button" aria-label="Próxima música" title="Próxima música">↠</button><button class="music-mute" id="music-mute-button" type="button" aria-label="Silenciar música" aria-pressed="false">♫</button><label class="sr-only" for="music-volume">Volume da música</label><input id="music-volume" class="music-volume" type="range" min="0" max="1" step="0.01" value="0.42" /></div></div>
         </article>
-        <p class="music-disclosure">A música é criada ao vivo pelo navegador com Web Audio. Não usa gravação, serviço externo ou faixa protegida.</p>
+        <div class="music-library-panel">
+          <div class="music-library-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> configurações</p><h3>Escolher nossa <em>trilha</em></h3></div><p>Os arquivos enviados ficam guardados neste navegador.</p></div>
+          <form class="music-upload-form" id="music-upload-form">
+            <label for="music-file">Arquivo de áudio</label><input id="music-file" name="audio" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac,.flac" required />
+            <label for="music-upload-title">Nome da música</label><input id="music-upload-title" name="title" maxlength="120" placeholder="Ex.: Those Eyes" required />
+            <label for="music-upload-artist">Artista</label><input id="music-upload-artist" name="artist" maxlength="120" placeholder="Ex.: New West" required />
+            <label class="music-opening-choice"><input type="checkbox" name="opening" checked /> Usar como música de abertura</label>
+            <button class="pill-button" type="submit">guardar música <span aria-hidden="true">＋</span></button>
+          </form>
+          <p class="form-hint" id="music-library-status" role="status"></p>
+          <ul class="music-library-list" id="music-library-list" aria-live="polite"></ul>
+        </div>
+        <p class="music-disclosure">O player começa após tocar em Welcome. A música e o volume ficam salvos neste aparelho; para outro aparelho, envie a faixa por lá também.</p>
       </section>
 
       <section class="section content-section" id="planos" aria-labelledby="planos-title">

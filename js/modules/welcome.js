@@ -9,6 +9,7 @@ export function initWelcome(musicPlayer) {
     musicPlayer.startFromWelcome();
     document.body.classList.add("welcome-leaving");
     window.setTimeout(() => {
+      document.querySelectorAll(".site-header, .bottom-nav, main, .site-footer").forEach((element) => element.removeAttribute("inert"));
       document.body.classList.remove("welcome-pending", "welcome-leaving");
       document.body.classList.add("welcome-done");
       screen.setAttribute("aria-hidden", "true");
